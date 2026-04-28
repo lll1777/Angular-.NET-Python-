@@ -25,6 +25,13 @@ public class AppDbContext : DbContext
     public DbSet<AttendanceRule> AttendanceRules { get; set; }
     public DbSet<UserRoleMapping> UserRoleMappings { get; set; }
 
+    public DbSet<ApprovalHistory> ApprovalHistories { get; set; }
+    public DbSet<ApprovalFlowInstance> ApprovalFlowInstances { get; set; }
+    public DbSet<ApprovalFlowDefinition> ApprovalFlowDefinitions { get; set; }
+    public DbSet<ApprovalFlowStepDefinition> ApprovalFlowStepDefinitions { get; set; }
+    public DbSet<ApprovalTransfer> ApprovalTransfers { get; set; }
+    public DbSet<ApprovalWithdrawal> ApprovalWithdrawals { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Employee>()
@@ -103,5 +110,33 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(u => u.DepartmentId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<ApprovalHistory>()
+            .Property(h => h.ActionTime)
+            .HasDefaultValueSql("GETUTCDATE()");
+
+        modelBuilder.Entity<ApprovalFlowInstance>()
+            .Property(f => f.StartTime)
+            .HasDefaultValueSql("GETUTCDATE()");
+
+        modelBuilder.Entity<ApprovalFlowDefinition>()
+            .HasIndex(f => new { f.Code, f.Version })
+            .IsUnique();
+
+        modelBuilder.Entity<ApprovalTransfer>()
+            .Property(t => t.TransferTime)
+            .HasDefaultValueSql("GETUTCDATE()");
+
+        modelBuilder.Entity<ApprovalWithdrawal>()
+            .Property(w => w.WithdrawTime)
+            .HasDefaultValueSql("GETUTCDATE()");
+
+        modelBuilder.Entity<ApprovalStep>()
+            .HasIndex(s => new { s.RequestId, s.StepOrder, s.ApprovalRound })
+            .IsUnique(false);
+
+        modelBuilder.Entity<ApprovalHistory>()
+            .HasIndex(h => new { h.RequestId, h.ApprovalRound })
+            .IsUnique(false);
     }
 }
