@@ -1,74 +1,36 @@
-namespace HrSystem.Core.Enums;
+using HrSystem.Core.Enums;
 
-public enum UserRole
-{
-    Employee = 1,
-    TeamLeader = 2,
-    DepartmentManager = 3,
-    Admin = 4
-}
+namespace HrSystem.Core.Entities;
 
-public enum AttendanceStatus
+public class AttendanceRecord : BaseEntity
 {
-    Scheduled = 0,
-    CheckedIn = 1,
-    CheckedOut = 2,
-    Late = 3,
-    EarlyLeave = 4,
-    Absent = 5,
-    Leave = 6,
-    Overtime = 7
-}
-
-public enum LeaveType
-{
-    Annual = 1,
-    Sick = 2,
-    Personal = 3,
-    Maternity = 4,
-    Paternity = 5
-}
-
-public enum OvertimeType
-{
-    Weekday = 1,
-    Weekend = 2,
-    Holiday = 3
-}
-
-public enum ApprovalStatus
-{
-    Draft = 0,
-    Pending = 1,
-    Approved = 2,
-    Rejected = 3,
-    Cancelled = 4
-}
-
-public enum SalaryStatus
-{
-    Pending = 0,
-    Calculated = 1,
-    Approved = 2,
-    Paid = 3,
-    Cancelled = 4
-}
-
-public enum ShiftType
-{
-    Morning = 1,
-    Afternoon = 2,
-    Night = 3,
-    Flexible = 4
-}
-
-public enum AbnormalType
-{
-    Late = 1,
-    EarlyLeave = 2,
-    Absent = 3,
-    ClockInMissing = 4,
-    ClockOutMissing = 5,
-    UnusualTime = 6,
-    LocationMismatch = 7
+    public Guid EmployeeId { get; set; }
+    public Employee Employee { get; set; } = null!;
+    public DateTime Date { get; set; }
+    public DateTime? ClockInTime { get; set; }
+    public DateTime? ClockOutTime { get; set; }
+    public string? ClockInLocation { get; set; }
+    public string? ClockOutLocation { get; set; }
+    public string? ClockInDevice { get; set; }
+    public string? ClockOutDevice { get; set; }
+    public string? ClockInIP { get; set; }
+    public string? ClockOutIP { get; set; }
+    public AttendanceStatus Status { get; set; } = AttendanceStatus.Scheduled;
+    public ShiftType ShiftType { get; set; } = ShiftType.Morning;
+    public string ScheduledStartTime { get; set; } = "09:00";
+    public string ScheduledEndTime { get; set; } = "18:00";
+    public decimal WorkHours { get; set; }
+    public decimal RegularHours { get; set; }
+    public decimal OvertimeHours { get; set; }
+    public decimal NightShiftHours { get; set; }
+    public int LateMinutes { get; set; }
+    public int EarlyLeaveMinutes { get; set; }
+    public bool HasCrossDay { get; set; }
+    public bool HasCrossMonth { get; set; }
+    public int CrossDayCount { get; set; }
+    public string? WorkHourBreakdownJson { get; set; }
+    public string? Remark { get; set; }
+    public bool IsManualAdjustment { get; set; }
+    public Guid? AdjustedBy { get; set; }
+    public DateTime? AdjustedAt { get; set; }
 }
